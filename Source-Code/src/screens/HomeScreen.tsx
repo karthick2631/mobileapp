@@ -1,13 +1,35 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { StatusCard } from '../components/StatusCard';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { AppButton, AppCard, AppHeader, AppTextInput, LoadingState, StatusCard } from '../components';
 import { env } from '../config/env';
+import { colors, spacing } from '../theme';
 
 export function HomeScreen() {
+  const [name, setName] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const previewLoading = () => {
+    setLoading(true);
+    setTimeout(() => setLoading(false), 1200);
+  };
+
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Welcome to AdultPulse</Text>
-      <Text style={styles.subtitle}>Your Expo, React Native and Supabase mobile foundation.</Text>
+      <AppHeader
+        title="Welcome to AdultPulse"
+        subtitle="A consistent, accessible mobile foundation."
+      />
       <StatusCard isConfigured={env.isSupabaseConfigured} />
+      <AppCard>
+        <AppTextInput
+          label="Display name"
+          onChangeText={setName}
+          placeholder="Enter your name"
+          value={name}
+        />
+        <AppButton label="Preview loading" onPress={previewLoading} loading={loading} />
+        {loading ? <LoadingState label="Preparing your workspace" /> : null}
+      </AppCard>
     </View>
   );
 }
@@ -15,17 +37,8 @@ export function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f7f8fa',
-    padding: 24,
-    justifyContent: 'center',
-    gap: 16,
-  },
-  heading: {
-    fontSize: 30,
-    fontWeight: '800',
-  },
-  subtitle: {
-    color: '#58606f',
-    fontSize: 16,
+    backgroundColor: colors.background,
+    padding: spacing.xl,
+    gap: spacing.lg,
   },
 });

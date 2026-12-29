@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import { colors, spacing, typography } from '../theme';
+import { AppCard } from './AppCard';
 
 type StatusCardProps = {
   isConfigured: boolean;
@@ -6,35 +8,33 @@ type StatusCardProps = {
 
 export function StatusCard({ isConfigured }: StatusCardProps) {
   return (
-    <View style={[styles.card, isConfigured ? styles.ready : styles.pending]}>
-      <Text style={styles.title}>Supabase</Text>
+    <AppCard style={isConfigured ? styles.ready : styles.pending}>
+      <Text accessibilityRole="header" style={styles.title}>Supabase</Text>
       <Text style={styles.message}>
         {isConfigured
           ? 'Environment configuration detected.'
           : 'Add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.'}
       </Text>
-    </View>
+    </AppCard>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    borderRadius: 12,
-    padding: 20,
-    width: '100%',
-  },
   ready: {
-    backgroundColor: '#dff5e7',
+    backgroundColor: colors.successSoft,
+    borderColor: colors.success,
   },
   pending: {
-    backgroundColor: '#fff1d6',
+    backgroundColor: colors.warningSoft,
+    borderColor: colors.warning,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 6,
+    ...typography.title,
+    color: colors.text,
+    marginBottom: spacing.sm,
   },
   message: {
-    color: '#30343b',
+    ...typography.body,
+    color: colors.text,
   },
 });
